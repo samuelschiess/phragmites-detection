@@ -1,9 +1,6 @@
-<strong> **DO NOT DISTRIBUTE OR PUBLICLY POST SOLUTIONS TO THESE LABS. MAKE ALL FORKS OF THIS REPOSITORY WITH SOLUTION CODE PRIVATE. PLEASE REFER TO THE STUDENT CODE OF CONDUCT AND ETHICAL EXPECTATIONS FOR COLLEGE OF INFORMATION TECHNOLOGY STUDENTS FOR SPECIFICS. ** </strong>
+# Phragmites Mapping Project
 
-# WESTERN GOVERNORS UNIVERSITY
+Phragmites are an invasive species that are especially problematic in the Great Salt Lake watershed. These plants grow dense thickets that choke out native vegetation, block water from travelling to the lake (where it is desperately needed), and absorb and evaporate much more water than native vegetation. Locating and removing these invasive species is an important strategy to restoring the lake, which is in a state of collapse, with serious ecological, economical, and health-related cosequences. 
 
-## D804 - ADVANCED AI FOR COMPUTER SCIENTISTS
 
-Welcome to D804 Advanced AI for Computer Scientists!
-
-For specific task instructions and requirements for this assessment, please refer to the course page.
+The goal of this project is to create an algorithm that identifies Phragmites species in photos collected while travelling along Utah waterways. The algorithm will be used in an application that takes location data from the images, along with the assigned classification, to map Phragmites hotspots for removal. 
