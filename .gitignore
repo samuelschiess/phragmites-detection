@@ -1,6 +1,5 @@
 .env
 /*/
 !/Phragmites Model and Training Run/
-*.zip
 data
 Old
