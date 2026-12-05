@@ -1,6 +1,9 @@
 .env
 /*/
-!/Phragmites Model and Training Run/
 !/assets/
+!/experiments/
+!/models/
+!/notebooks/
+!/reports/
 data
 Old
