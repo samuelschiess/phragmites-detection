@@ -1,12 +1,12 @@
 # Phragmites Mapping Project
 
-![Predicted Optimized](predicted_opt.png "Predicted Optimized") ![True](true_heatmap.png "True")
+![Predicted Optimized](assets/predicted_opt.png "Predicted Optimized") ![True](assets/true_heatmap.png "True")
 
 *Predicted Map (left) -------   True Map (right)*
 
 ## Project Goal
 
-This project created an image detection model aimed at identifying phragmites around the Great Salt Lake. These invasive reeds choke out other native species, absorb much more water than native species, and can block water from flowing into the Great Salt Lake, which is concerning considering the lake’s state of decline [see Lake Tribune article from 2026](https://utahnewsdispatch.com/2026/05/29/what-are-phragmites-and-why-does-utah-burn-them-next-to-the-great-salt-lake/). Agencies need data on the location of these invasive plants to help them decide where to focus resources for removing them. My goal is to enable citizen scientists to gather many images from the field, let the model identify which ones contain invasive phragmites, and then easily create a map of phragmites from these results. 
+This project created an image detection model aimed at identifying phragmites around the Great Salt Lake. These invasive reeds choke out other native species, absorb much more water than native species, and can block water from flowing into the Great Salt Lake, which is concerning considering the lake’s state of decline [see Utah News Dispatch article from 2026](https://utahnewsdispatch.com/2026/05/29/what-are-phragmites-and-why-does-utah-burn-them-next-to-the-great-salt-lake/). Agencies need data on the location of these invasive plants to help them decide where to focus resources for removing them. My goal is to enable citizen scientists to gather many images from the field, let the model identify which ones contain invasive phragmites, and then easily create a map of phragmites from these results. 
 
 ## The Dataset
 
@@ -18,7 +18,7 @@ The dataset had severe class imbalances, based on available images. I wanted to 
 
 In addition to this prelabelled dataset, I took over 3,000 images of plants along the Jordan River Trail. Then, I hand labelled them by sorting them into ‘phragmites’ and ‘no_phragmites’ subfolders. There was some grey area between these classes when phragmites were heavily occluded, blurry, in shadows, distant, or took a very small portion of the frame. In general, if I could tell myself that a blurry patch of the image was phragmites, I labelled it as such even if I didn’t have much faith that the model would too. If I knew a blurry patch was phragmites because of other nearby photos where that same patch was much clearer, but I couldn’t reasonably tell they were phragmites from the image itself, I labelled it as ‘no_phragmites’. Another difference between this field_dataset and the original dataset was the number of plants in them. The images in the original dataset include **some** random other plants in them, but the main species generally took a *majority* of the space in these images. The field dataset images often had **many** other species in them, and the phragmites often take a *minority* of the space in an image. These images were much noisier than the prelabelled images, but they were much more like the images my intended use case would use, and were a valuable tool for evaluation.
 
-Data used for training and evaluating this model can be found at this link [here](https://drive.google.com/drive/folders/13Q_BfMR-acM7HWiO2Cc0DiDD7xLB9R1d?usp=sharing) (note that I have left the GBIF images out for now, though the folder structure remains. I will include GBIG images after I filter out the ones not licensed for me to redistribute)
+Data used for training and evaluating this model can be found at this link [here](https://drive.google.com/drive/folders/13Q_BfMR-acM7HWiO2Cc0DiDD7xLB9R1d?usp=sharing) (note that I have left the GBIF images out for now, though the folder structure remains. I will include GBIF images after I filter out the ones not licensed for me to redistribute)
 
 ## How The Model Was Trained
 
@@ -30,7 +30,7 @@ Things I did to optimize the training of this model included making sure torch h
 
 I made several different training runs, experimenting with various classes present, and loss functions. In general, the original validation and testing sets (from the clean GBIF photos) got good scores every time, but results on the field dataset varied. Adding more classes and images from GBIF to the training runs generally improved results on the field dataset. Switching to multilabel classification also improved results. I also stopped compressing the whole image from my field dataset to feed into the model and instead took many cropped ‘tiles’ from that image, fed those individually to the model, and then averaged the top two tiles phragmites scores to make my final prediction. The idea behind this was to ensure that small, off-center occurrences of phragmites got a chance to appear larger and more centered, like in the original dataset. Averaging the top two was chosen over simply scoring based on the top one tile and over taking a count of all tiles scoring over 0.5, because when I compared them on a precision recall curve, the top two strategy generally gave me the best scores. See model5’s curves below:
 
-![Model5 Precicsion Recall Curves](model5_prec_rec_curves.png "Model5 Precicsion Recall Curves")
+![Model5 Precicsion Recall Curves](assets/model5_prec_rec_curves.png "Model5 Precicsion Recall Curves")
 
 *Figure 1. Precision Recall Curve comparing performance of different tiling strategies*
 
@@ -50,15 +50,15 @@ Recall was important to me because most of these images were usually classified 
 
 Since both precision and recall were important to me, I tuned my threshold to maximize the F1 score, a metric that balances both precision and recall. Of all the models I trained, Model3 achieved the highest score of 0.6. I also scanned through the images that were classified correctly for an anecdotal evaluation. Many of the false negatives were ‘trickier’ images which were heavily occluded, blurry, in shadows, distant, or took a very small portion of the frame:
  
-![Figure 2](fig2.jpg "Figure 2")
+![Figure 2](assets/fig2.jpg "Figure 2")
 
 *Figure 2. A false negative example. The phragmites were small and blurry*
 
-![Figure 3](fig3.jpg "Figure 3")
+![Figure 3](assets/fig3.jpg "Figure 3")
 
 *Figure 3. A false negative example.*	
 
-![Figure 4](fig4.jpg "Figure 4")
+![Figure 4](assets/fig4.jpg "Figure 4")
 
 *Figure 4. A false negative example.*
 
@@ -66,15 +66,15 @@ Some of these could be fixed by applying additional fine-tuning on a portion of 
 
 The true positive images were usually the ‘easier’ phragmites to spot:
 
-![Figure 5](fig5.jpg "Figure 5")
+![Figure 5](assets/fig5.jpg "Figure 5")
 
 *Figure 5. A true positive example. These were easy to spot.*
 
-![Figure 6](fig6.jpg "Figure 6")
+![Figure 6](assets/fig6.jpg "Figure 6")
 
 *Figure 6. A true positive example. These were easy to spot.*
 
-![Figure 7](fig7.jpg "Figure 7")
+![Figure 7](assets/fig7.jpg "Figure 7")
 
 *Figure 7. A true positive example. These were easy to spot.*
 
@@ -82,7 +82,7 @@ The true positive images were usually the ‘easier’ phragmites to spot:
 
 This model could be deployed by land managers to locate and monitor phragmites populations along riverways. I demonstrated the use of this model by walking and biking along the Jordan River trail, while pointing my phone camera at the river and making it automatically take a photo every second. This gave me a series of images that I fed through this model to show where phragmites were, and then to create a heat map of phragmites based on those positive images (see left image below). For comparison, I hand-labelled those images to create a ground truth heat map (see right image below). 
 
-![Predicted Unoptimized](predicted_unopt.png "Predicted Unoptimized") ![True](true_heatmap.png "True")
+![Predicted Unoptimized](assets/predicted_unopt.png "Predicted Unoptimized") ![True](assets/true_heatmap.png "True")
 
 *Figure 8. Predicted Map (left) -------   Figure 9. True Map (right)*
 
@@ -94,11 +94,11 @@ For me, walking and biking along a paved trail was the most accessible way to de
 
 Optimizing this model could be useful in many different ways. If a user wanted to deploy this model to edge devices such as phones or drones, the model would need to be optimized to run on CPUs. I believe that deploying the model directly to these devices is unnecessary, since device storage is cheap, so using these edge devices to simply take and store photos, then move them to a computer for inference with better hardware and a wired power rather than a battery. But even in this scenario, not all users will have a GPU on their machine, so optimizing it for CPUs is still necessary. Because of this, I decided to quantize my model. 
 
-I downloaded a quantizable format of Resnet18 from torchvision.models.quantization, then loaded my best model weights, model3, to that architecture. From there I used 300 images of my validation set to calibrate the quantization, and used the “fbgemm” engine for quantization, essentially shrinking my model parameters from 32 bit to 8 bits, reducing the size of the model from 42.7 MB to 10.7 MB. This optimized model was able to run on my cpu instead of my GPU to classify 3909 images from my field dataset in 31 minutes and 13 seconds. Running the unoptimized version on my CPU took twice as long: 77 minutes and 54 seconds. It was interesting that reducing the model to a quarter of its original size didn’t reduce the time to a quarter of the original. Instead, it only reduced the time much less than that. This could be because the image processing pipeline itself was a bottleneck, or because the architecture of my CPU simply can’t exploit the size improvements of this model in a linear way. It might be both.
+I downloaded a quantizable format of Resnet18 from torchvision.models.quantization, then loaded my best model weights, model3, to that architecture. From there I used 300 images of my validation set to calibrate the quantization, and used the “fbgemm” engine for quantization, essentially shrinking my model parameters from 32 bit to 8 bits, reducing the size of the model from 42.7 MB to 10.7 MB. This optimized model was able to run on my cpu instead of my GPU to classify 3909 images from my field dataset in 31 minutes and 13 seconds. Running the unoptimized version on my CPU took over twice as long: 77 minutes and 54 seconds. It was interesting that reducing the model to a quarter of its original size didn’t reduce the time to a quarter of the original. Instead, it only reduced the time much less than that. This could be because the image processing pipeline itself was a bottleneck, or because the architecture of my CPU simply can’t exploit the size improvements of this model in a linear way. It might be both.
 
-The results of this quantized model were roughly the same as the unquantized model. At threshold 0.965, it achieved precision of 0.502, recall of 0.738, and F1 of 0.598. Precision went down by 0.11; recall went up by 0.15; and the F1 score went down by 0.02.  The heatmap generated from these results also appears similar; see the quantized map on the left, and the unquantized map on the right:
+The results of this quantized model were roughly the same as the unquantized model. At threshold 0.965, it achieved precision of 0.502, recall of 0.738, and F1 of 0.598. Precision went down by 0.11; recall went up by 0.15; and the F1 score went down by 0.002.  The heatmap generated from these results also appears similar; see the quantized map on the left, and the unquantized map on the right:
 
-![Optimized Heatmap](predicted_opt.png "Optimized Heatmap") ![Unoptimized Heatmap](predicted_unopt.png "Unoptimized Heatmap")
+![Optimized Heatmap](assets/predicted_opt.png "Optimized Heatmap") ![Unoptimized Heatmap](assets/predicted_unopt.png "Unoptimized Heatmap")
 
 *Figure 10. Predicted Map, quantized (left) ---------- Figure 11. Predicted Map, not quantized (right)*
 
